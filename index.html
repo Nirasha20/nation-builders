@@ -42,6 +42,83 @@
     }
     body { margin: 0; -webkit-font-smoothing: antialiased; }
     ::selection { background: color-mix(in srgb, var(--color-accent) 25%, transparent); }
+
+    /* UI-only visual refresh: preserves the existing DC bindings and interactions. */
+    :root {
+      --color-bg: #fbfaf8;
+      --color-surface: #f1efeb;
+      --color-text: #14231f;
+      --color-text-secondary: #68736e;
+      --color-accent: #c74632;
+      --color-accent-600: #a73527;
+      --color-accent-700: #7f281f;
+      --color-divider: rgba(20,35,31,0.12);
+      --color-neutral-200: #e7e3dd;
+      --color-neutral-300: #d5d0c8;
+      --color-neutral-400: #aaa39a;
+      --color-neutral-700: #4d5752;
+      --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-lg: 30px;
+      --radius-md: 20px;
+    }
+    [data-theme='dark'] {
+      --color-bg: #101715;
+      --color-surface: #1b2421;
+      --color-text: #f5f2eb;
+      --color-text-secondary: #aeb8b2;
+      --color-divider: rgba(245,242,235,0.14);
+      --color-neutral-200: #29332f;
+      --color-neutral-300: #38423e;
+      --color-neutral-400: #738079;
+      --color-neutral-700: #d8ded9;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    button, input { transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
+    button:focus-visible, input:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-accent) 45%, transparent); outline-offset: 3px; }
+    header { box-shadow: 0 8px 30px color-mix(in srgb, var(--color-text) 5%, transparent); }
+    header > div:first-child { height: 64px !important; padding-top: 12px !important; padding-bottom: 12px !important; }
+    header img { height: 34px !important; border-radius: 8px; }
+    nav button { font-size: 12px !important; letter-spacing: .02em; }
+    header button[onClick*='goApply'] { box-shadow: 0 8px 18px color-mix(in srgb, var(--color-accent) 25%, transparent); }
+    header button[onClick*='goApply']:hover, main button[onClick*='goApply']:hover { transform: translateY(-2px); box-shadow: 0 12px 24px color-mix(in srgb, var(--color-accent) 28%, transparent); }
+    main > section:first-child h1, main h1 { font-weight: 800 !important; letter-spacing: -.055em !important; }
+    main h2 { font-weight: 800 !important; letter-spacing: -.045em !important; }
+    main p { line-height: 1.65; }
+    [data-screen-label='Home'] > section:first-child { max-width: 1180px !important; padding: 96px 40px 64px !important; text-align: left !important; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); gap: 72px; align-items: center; }
+    [data-screen-label='Home'] > section:first-child h1, [data-screen-label='Home'] > section:first-child p { margin-left: 0 !important; margin-right: 0 !important; }
+    [data-screen-label='Home'] > section:first-child h1 { font-size: clamp(48px, 6.5vw, 84px) !important; max-width: 8ch; }
+    [data-screen-label='Home'] > section:first-child::after { content: 'Sri Lanka’s people-powered future'; display: block; grid-column: 2; grid-row: 1; min-height: 330px; border-radius: var(--radius-lg); background: linear-gradient(180deg, transparent 42%, rgba(20,35,31,.72)), url('assets/hero-sigiriya-red.jpg') center/cover; box-shadow: 0 24px 60px rgba(20,35,31,.16); }
+    [data-screen-label='Home'] > section:nth-child(2) { display: none; }
+    [data-screen-label='Home'] > section:nth-child(3), [data-screen-label='Methodology'] + section { position: relative; }
+    [data-screen-label='Home'] > section:nth-child(3) { padding-top: 112px !important; padding-bottom: 112px !important; }
+    [data-screen-label='Home'] > section:nth-child(3) > div, [data-screen-label='Home'] > section:nth-child(4) > div { max-width: 1120px !important; }
+    [data-screen-label='Home'] > section:nth-child(3) > div > div:last-child, [data-screen-label='Methodology'] + section + section > div > div:first-child { gap: 16px !important; }
+    [data-screen-label='Home'] > section:nth-child(3) > div > div:last-child > div, [data-screen-label='Methodology'] + section + section > div > div:first-child > div { border: 1px solid var(--color-divider); box-shadow: none !important; padding: 30px !important; }
+    [data-screen-label='Home'] > section:nth-child(3) > div > div:last-child > div:hover, [data-screen-label='Methodology'] + section + section > div > div:first-child > div:hover { transform: translateY(-4px); box-shadow: 0 18px 34px color-mix(in srgb, var(--color-text) 9%, transparent) !important; }
+    [data-screen-label='Home'] > section:nth-child(4) { padding-top: 112px !important; padding-bottom: 112px !important; }
+    [data-screen-label='Home'] > section:nth-child(4) > div > div:last-child { position: relative; }
+    [data-screen-label='Home'] > section:nth-child(4) > div > div:last-child::before { content: ''; position: absolute; left: 16px; right: 16px; top: 16px; height: 1px; background: var(--color-divider); }
+    [data-screen-label='Home'] > section:last-child { margin-bottom: 72px !important; box-shadow: 0 22px 56px rgba(20,35,31,.14); }
+    main[data-screen-label]:not([data-screen-label='Home']) { padding-top: 104px !important; }
+    main[data-screen-label] h1 { max-width: 18ch; margin-left: auto; margin-right: auto; }
+    main[data-screen-label] > div, main[data-screen-label] > section { border-color: var(--color-divider); }
+    input { color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider); }
+    input:focus { box-shadow: inset 0 0 0 2px var(--color-accent); }
+    footer { background: var(--color-surface); }
+    @media (max-width: 879px) {
+      [data-screen-label='Home'] > section:first-child { display: block; padding: 68px 24px 48px !important; text-align: center !important; }
+      [data-screen-label='Home'] > section:first-child h1, [data-screen-label='Home'] > section:first-child p { margin-left: auto !important; margin-right: auto !important; }
+      [data-screen-label='Home'] > section:first-child::after { min-height: 250px; margin-top: 42px; }
+      main[data-screen-label]:not([data-screen-label='Home']) { padding-top: 72px !important; }
+    }
+    @media (max-width: 560px) {
+      [data-screen-label='Home'] > section:first-child h1 { font-size: 48px !important; }
+      main[data-screen-label] { padding-left: 18px !important; padding-right: 18px !important; }
+      main[data-screen-label] h1 { font-size: 38px !important; }
+      [data-screen-label='Home'] > section:nth-child(3), [data-screen-label='Home'] > section:nth-child(4) { padding-left: 18px !important; padding-right: 18px !important; }
+    }
   </style>
 </helmet>
 
